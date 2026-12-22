@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas AKARy Bersedia · AKAR</title>
+<meta name="description" content="Lima video pendek dan sijil Ahli AKARy Bersedia.">
+<meta name="theme-color" content="#101318">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Kelas AKARy Bersedia">
+<meta property="og:description" content="5 video pendek, sijil bila tamat.">
+<meta property="og:image" content="https://akarkotaraja.github.io/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#101318;color:#eef0f3;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100%}
+.wrap{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 48px}
+.logo{width:58%;max-width:220px;display:block;margin:4px auto 6px}
+h1{font-family:Montserrat,sans-serif;font-size:24px;font-weight:900;line-height:1.2;margin:8px 0}
+h2{font-family:Montserrat,sans-serif;font-size:19px;font-weight:800;margin:4px 0 8px}
+p{color:#c4cad3;font-size:15.5px;line-height:1.55;margin:6px 0}
+.mut{color:#8b939e;font-size:13.5px}
+.card{background:#171b22;border:1px solid #2a3039;border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px;color:#dfe3e8}
+input,textarea{width:100%;background:#0f1217;border:1px solid #2f3640;border-radius:12px;color:#fff;padding:13px 14px;font-size:16px;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:17px;font-weight:800;cursor:pointer;margin-top:14px;color:#fff;background:linear-gradient(90deg,#ff9a1f,#ff5a1f,#e11d2e);text-decoration:none;text-align:center;font-family:inherit}
+.btn.sec{background:#1b2028;border:1px solid #2c333d;color:#eef0f3;font-weight:700}
+.btn:disabled{opacity:.5}
+.prog{display:flex;gap:6px;margin:6px 0 12px}
+.prog span{flex:1;height:7px;border-radius:5px;background:#2a3039}
+.prog span.on{background:#ff7a1f}.prog span.ok{background:#3ddc84}
+.vid{width:100%;aspect-ratio:9/16;max-height:72vh;background:#000;border-radius:16px;display:block;object-fit:contain}
+.q{margin-top:16px}
+.q b{display:block;font-size:16px;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#0f1217;border:1.5px solid #2f3640;border-radius:12px;color:#eef0f3;padding:12px 14px;font-size:15.5px;margin-top:8px;cursor:pointer;font-family:inherit}
+.opt.pilih{border-color:#ff7a1f;background:#24170f}
+.opt.betul{border-color:#3ddc84;background:#10251a}
+.opt.salah{border-color:#e11d2e;background:#2a1014}
+.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:13px;font-weight:800}
+.pill.g{background:#10251a;color:#3ddc84}.pill.r{background:#2a1014;color:#ff6b78}
+.skala{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.skala button{padding:10px 0;border-radius:9px;border:1.5px solid #2f3640;background:#0f1217;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.skala button.on{background:#ff7a1f;border-color:#ff7a1f}
+.cek{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #2f3640;border-radius:12px;margin-top:8px;cursor:pointer;font-size:15px}
+.cek input{width:20px;height:20px;accent-color:#ff7a1f}
+.err{color:#ff6b78;font-weight:700;font-size:14px;margin-top:10px;min-height:1em}
+.sijil{width:100%;border-radius:12px;display:block;margin-top:10px}
+.hide{display:none}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #fff5;border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var EXEC = 'https://script.google.com/macros/s/AKfycbwm3HXpQjrJ8VK1fBL9fE4PEpmc2Q67js8-wlrgOAofyZ0sYOIa7hdUnzoZdioe6MWg/exec';
+// Kandungan: MARKETING 22 Dis. Kuiz dibuang (Nabil 22 Dis): butang Selesai terbuka bila video ditonton sampai habis.
+var MODUL = [
+  { k: 'M1', t: 'Apa itu AKAR?' },
+  { k: 'M2', t: 'Mata, Komit dan Lampu Hijau' },
+  { k: 'M3', t: 'Siapa danai, siapa moderator' },
+  { k: 'M4', t: 'Siapa buat kerja' },
+  { k: 'M5', t: 'Lebihnya AKAR dan cara mula' }
+];
+var KELIRU = ['Mata', 'Komit dan jawatan AJK', 'Lampu Hijau', 'Peranan moderator', 'Dari mana dana', 'Tiada, semua faham'];
+var S = { id: '', email: '', nama: '', skor: {}, cubaan: {}, tonton: {}, m: 0, nadi: {} };
+function $(i) { return document.getElementById(i); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function simpan() { try { localStorage.setItem('akar_kelas', JSON.stringify(S)); } catch (e) {} }
+function muat() { try { var x = JSON.parse(localStorage.getItem('akar_kelas') || 'null'); if (x && x.id) { S = x; S.tonton = S.tonton || {}; } } catch (e) {} }
+function api(a, p) {
+  return fetch(EXEC, { method: 'POST', body: JSON.stringify({ a: a, p: p }) }).then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error(r.error); return r.data; });
+}
+function prog(aktif) { return '<div class="prog">' + MODUL.map(function (m, i) { return '<span class="' + (S.tonton[m.k] ? 'ok' : i === aktif ? 'on' : '') + '"></span>'; }).join('') + '</div>'; }
+function acak(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function atas() { window.scrollTo(0, 0); }
+
+// 1. Pengenalan + masuk
+function vMula() {
+  $('app').innerHTML = '<img class="logo" src="../logo.jpg" alt="AKAR">' +
+    '<h1>Kelas AKARy Bersedia</h1>' +
+    '<p>Lima video pendek (sekitar 8 minit semuanya). Tonton sampai habis, tekan Selesai, dan dapatkan sijil.</p>' +
+    '<p>Lepas kelas ni, anda tahu cara AKAR berjalan: mata, Komit, Lampu Hijau, siapa danai, dan siapa buat apa dalam projek. Bila anda faham, senang anda ajak geng.</p>' +
+    '<div class="card"><label>AKAR ID</label><input id="fId" placeholder="cth. AKAR-B1-0033 atau 33" autocomplete="off" value="' + esc(S.id) + '">' +
+    '<label>Emel yang anda daftar dengan AKAR</label><input id="fEmel" type="email" autocomplete="email" value="' + esc(S.email) + '">' +
+    '<div class="err" id="err"></div><button class="btn" id="bMula" onclick="masuk()">Mula kelas</button>' +
+    '<p class="mut" style="margin-top:10px">Boleh berhenti dan sambung bila-bila. Kemajuan anda disimpan dalam telefon ni.</p></div>' +
+    '<p class="mut" style="text-align:center;margin-top:18px">Belum ada AKAR ID? Daftar dan datang Team Bonding Batch 2, Jumaat 29 Jan, 8:30 malam. <a href="https://sites.google.com/view/akarkotaraja" style="color:#ff9a1f">Daftar di sini</a></p>';
+}
+function masuk() {
+  var b = $('bMula'), id = $('fId').value.trim(), em = $('fEmel').value.trim();
+  if (!id || !em) { $('err').textContent = 'Isi AKAR ID dan emel.'; return; }
+  b.disabled = true; b.innerHTML = '<span class="spin"></span> Menyemak...'; $('err').textContent = '';
+  api('kelasMasuk', { id: id, email: em }).then(function (d) {
+    if (d.id !== S.id) { S = { id: d.id, email: em, nama: d.nama, skor: {}, cubaan: {}, tonton: {}, m: 0, nadi: {} }; }
+    S.email = em; S.nama = d.nama; S.namaPaparan = d.namaPaparan; simpan();
+    if (d.sijil) { S.sijil = { no: d.sijil.no, tarikh: d.sijil.tarikh }; simpan(); return vSijil(); }
+    var seterusnya = MODUL.findIndex(function (m) { return !S.tonton[m.k]; });
+    if (seterusnya < 0) return vNadi();
+    vModul(seterusnya);
+  }).catch(function (e) { b.disabled = false; b.textContent = 'Mula kelas'; $('err').textContent = e.message; });
+}
+
+// 2. Modul: video, kemudian 3 soalan
+function vModul(i) {
+  S.m = i; simpan(); var m = MODUL[i];
+  $('app').innerHTML = prog(i) + '<div class="mut">Modul ' + (i + 1) + ' daripada 5</div><h2>' + m.k + ': ' + esc(m.t) + '</h2>' +
+    '<video class="vid" id="vid" src="video/' + m.k + '.mp4" poster="video/' + m.k + '.jpg" controls playsinline preload="metadata"></video>' +
+    '<p class="mut" id="tontonNota" style="text-align:center;margin-top:10px">' + (S.tonton[m.k] ? '✓ Video ni dah ditonton.' : '🔒 Tonton sampai habis untuk buka butang Selesai.') + '</p>' +
+    '<button class="btn" id="bSelesai" onclick="selesai(' + i + ')"' + (S.tonton[m.k] ? '' : ' disabled') + '>✓ Selesai' + (i < MODUL.length - 1 ? ', video seterusnya' : '') + '</button>' +
+    (i > 0 ? '<button class="btn sec" onclick="vModul(' + (i - 1) + ')">← Modul sebelum</button>' : '');
+  atas();
+  // Butang Selesai hanya terbuka bila video ditonton sampai habis (tak boleh langkau ke depan).
+  var v = $('vid'), maks = 0;
+  if (S.tonton[m.k]) return;
+  v.addEventListener('timeupdate', function () { if (!v.seeking && v.currentTime > maks && v.currentTime - maks < 1 + 2 * v.playbackRate) maks = v.currentTime; });
+  v.addEventListener('seeking', function () { if (v.currentTime > maks + 1) v.currentTime = maks; });
+  v.addEventListener('ended', function () {
+    if (maks < v.duration - 3) return;
+    S.tonton[m.k] = true; simpan();
+    $('bSelesai').disabled = false; $('tontonNota').textContent = '✓ Siap tonton! Tekan Selesai.';
+  });
+}
+function selesai(i) {
+  var v = $('vid'); if (v) v.pause();
+  if (!S.tonton[MODUL[i].k]) return;
+  if (i < MODUL.length - 1) vModul(i + 1); else vNadi();
+}
+
+// 4. Nadi AKARy
+function vNadi() {
+  var n = S.nadi || {};
+  $('app').innerHTML = prog(-1) + '<h1>Lima-lima video siap! 🎉</h1><p>Dua soalan ringkas, kemudian sijil anda keluar.</p>' +
+    '<div class="card"><label>1. Dari 0 hingga 10, berapa besar kemungkinan anda ajak kawan sertai AKAR?</label><div class="skala" id="skala">' +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (x) { return '<button class="' + (n.ajak === x ? 'on' : '') + '" onclick="S.nadi.ajak=' + x + ';document.querySelectorAll(\'#skala button\').forEach(function(b){b.classList.remove(\'on\')});this.classList.add(\'on\')">' + x + '</button>'; }).join('') + '</div>' +
+    '<div class="mut" style="display:flex;justify-content:space-between;margin-top:4px"><span>Tak mungkin</span><span>Pasti</span></div>' +
+    '<label>2. Bahagian mana anda masih keliru? (pilih semua yang berkaitan)</label>' + KELIRU.map(function (k) {
+      return '<label class="cek"><input type="checkbox" value="' + esc(k) + '" class="nKel"' + ((n.keliruL || []).indexOf(k) >= 0 ? ' checked' : '') + '>' + esc(k) + '</label>';
+    }).join('') +
+    '<label>Ada soalan atau cadangan untuk Nabil? <span class="mut">(tak wajib)</span></label><textarea id="nCad" maxlength="500">' + esc(n.cadangan || '') + '</textarea>' +
+    '<div class="err" id="err"></div><button class="btn" id="bHantar" onclick="hantar()">Dapatkan sijil</button></div>';
+  atas();
+}
+function hantar() {
+  var kel = [].slice.call(document.querySelectorAll('.nKel:checked')).map(function (x) { return x.value; });
+  S.nadi.keliruL = kel; S.nadi.keliru = kel.join(', '); S.nadi.cadangan = $('nCad').value.trim(); simpan();
+  if (S.nadi.ajak == null) { $('err').textContent = 'Pilih satu nombor 0 hingga 10 untuk soalan 1.'; return; }
+  if (!kel.length) { $('err').textContent = 'Pilih sekurang-kurangnya satu untuk soalan 2.'; return; }
+  var b = $('bHantar'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Menghantar...';
+  api('kelasHantar', { id: S.id, email: S.email, tonton: S.tonton, nadi: S.nadi }).then(function (d) {
+    S.sijil = { no: d.no, tarikh: d.tarikh }; S.nama = d.nama; simpan(); vSijil();
+  }).catch(function (e) { b.disabled = false; b.textContent = 'Dapatkan sijil'; $('err').textContent = e.message; });
+}
+
+// 5. Sijil PNG 1080x1350 (IG/Status)
+function bungkus(ctx, teks, maxW) {
+  var kata = String(teks).split(/\s+/), baris = [], b = '';
+  kata.forEach(function (k) { var c = b ? b + ' ' + k : k; if (ctx.measureText(c).width > maxW && b) { baris.push(b); b = k; } else b = c; });
+  if (b) baris.push(b); return baris;
+}
+function lukisSijil() {
+  var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  var x = c.getContext('2d');
+  x.fillStyle = '#101318'; x.fillRect(0, 0, W, H);
+  var g = x.createRadialGradient(W / 2, H + 120, 50, W / 2, H + 120, 760); g.addColorStop(0, 'rgba(255,90,31,.42)'); g.addColorStop(1, 'rgba(255,90,31,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  var g2 = x.createRadialGradient(W, 0, 20, W, 0, 520); g2.addColorStop(0, 'rgba(255,178,26,.20)'); g2.addColorStop(1, 'rgba(255,178,26,0)'); x.fillStyle = g2; x.fillRect(0, 0, W, H);
+  var jl = x.createLinearGradient(0, 0, W, 0); jl.addColorStop(0, '#E0182D'); jl.addColorStop(.45, '#FF5A1F'); jl.addColorStop(1, '#FFB21A');
+  x.fillStyle = jl; x.fillRect(0, 0, W, 14); x.fillRect(0, H - 9, W, 9);
+  x.strokeStyle = 'rgba(255,178,26,.55)'; x.lineWidth = 2; x.beginPath(); if (x.roundRect) x.roundRect(36, 44, W - 72, H - 96, 26); else x.rect(36, 44, W - 72, H - 96); x.stroke();
+  return new Promise(function (ok) {
+    var logo = new Image(); logo.onload = function () { lukisIsi(x, W, H, logo); ok(c); }; logo.onerror = function () { lukisIsi(x, W, H, null); ok(c); }; logo.src = '../logo.jpg';
+  });
+}
+function lukisIsi(x, W, H, logo) {
+  if (logo) { var lw = 420, lh = lw * logo.height / logo.width; x.save(); x.globalCompositeOperation = 'lighten'; x.drawImage(logo, (W - lw) / 2, 92, lw, lh); x.restore(); }
+  x.textAlign = 'center'; x.fillStyle = '#9aa0a8'; x.font = '800 30px Montserrat, sans-serif';
+  x.fillText('S I J I L   T A M A T   K E L A S', W / 2, 400);
+  x.fillStyle = '#FFB21A'; x.font = '900 82px Montserrat, sans-serif'; x.fillText('Ahli AKARy', W / 2, 500); x.fillText('Bersedia', W / 2, 590);
+  x.fillStyle = '#d3d8de'; x.font = '600 34px "Nunito Sans", sans-serif'; x.fillText('Dengan ini disahkan bahawa', W / 2, 680);
+  x.fillStyle = '#F7F3EE'; var fs = 62; x.font = '900 ' + fs + 'px Montserrat, sans-serif';
+  var nama = String(S.nama || '').toUpperCase(), bar = bungkus(x, nama, W - 180);
+  while (bar.length > 2 && fs > 40) { fs -= 4; x.font = '900 ' + fs + 'px Montserrat, sans-serif'; bar = bungkus(x, nama, W - 180); }
+  var y = 760; bar.forEach(function (b) { x.fillText(b, W / 2, y); y += fs + 10; });
+  x.fillStyle = '#FF9A1F'; x.font = '800 34px Montserrat, sans-serif'; x.fillText(S.id, W / 2, y + 6); y += 70;
+  x.fillStyle = '#d3d8de'; x.font = '600 32px "Nunito Sans", sans-serif';
+  bungkus(x, 'telah menamatkan kelima-lima modul Kelas AKARy Bersedia pada ' + S.sijil.tarikh + '.', W - 200).forEach(function (b) { x.fillText(b, W / 2, y); y += 44; });
+  var ty = Math.max(y + 60, 1110);
+  x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 230, ty - 46); x.lineTo(W / 2 + 230, ty - 46); x.stroke();
+  x.fillStyle = '#F7F3EE'; x.font = '800 32px Montserrat, sans-serif'; x.fillText('Tuan Muhammad Nabil bin Norhalim', W / 2, ty);
+  x.fillStyle = '#9aa0a8'; x.font = '600 25px "Nunito Sans", sans-serif'; x.fillText('Ahli Majlis MBSA · Pengerusi MPP Zon 11 · Moderator AKAR', W / 2, ty + 38);
+  x.fillStyle = '#7d8590'; x.font = '700 22px Montserrat, sans-serif'; x.fillText('No. ' + S.sijil.no + '   ·   Anak Muda Kota Raja   ·   #AKARKotaRaja', W / 2, H - 86);
+}
+function vSijil() {
+  var pertama = String(S.namaPaparan || S.nama || '').split(' ')[0];
+  var ajak = 'https://akarkotaraja.github.io/?ajak=' + encodeURIComponent(S.id);
+  var teksAjak = 'Saya dah tamat Kelas AKARy Bersedia! Jom sertai AKAR (Anak Muda Kota Raja). Team Bonding Batch 2, Jumaat 29 Jan, 8:30 malam. Daftar guna link saya: ' + ajak;
+  $('app').innerHTML = '<h1>Tahniah, ' + esc(pertama) + '! Anda kini Ahli AKARy Bersedia. 🎉</h1>' +
+    '<div id="sBox"><p class="mut"><span class="spin"></span> Menyediakan sijil...</p></div>' +
+    '<p>Kongsi sijil ni di Status WhatsApp, IG atau TikTok anda, tag <b>#AKARKotaRaja</b>.</p>' +
+    '<button class="btn" id="bKongsi">📤 Kongsi sijil</button><a class="btn sec" id="bMuat" download="sijil-akary-bersedia.png">⬇️ Muat turun PNG</a>' +
+    '<div class="card"><h2>Sekarang giliran anda</h2><p>Ajak seorang kawan Gen Z ke Team Bonding Batch 2, <b>Jumaat 29 Jan, 8:30 malam</b>. Guna link ajak peribadi anda supaya anda dapat mata Bawa Geng.</p>' +
+    '<button class="btn" id="bAjak">🔗 Kongsi link ajak saya</button>' +
+    '<a class="btn sec" href="../?app=1">Buka app AKAR</a></div>';
+  atas();
+  $('bAjak').onclick = function () {
+    if (navigator.share) navigator.share({ text: teksAjak }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(teksAjak).then(function () { $('bAjak').textContent = '✓ Mesej ajak disalin, tampal kepada kawan'; });
+  };
+  (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 60px Montserrat'), document.fonts.load('600 30px "Nunito Sans"')]).catch(function () {}) : Promise.resolve())
+    .then(lukisSijil).then(function (c) {
+      var url = c.toDataURL('image/png');
+      $('sBox').innerHTML = '<img class="sijil" id="imgSijil" src="' + url + '" alt="Sijil Ahli AKARy Bersedia"><p class="mut" style="text-align:center">iPhone: tekan lama gambar untuk simpan.</p>';
+      $('bMuat').href = url;
+      $('bKongsi').onclick = function () {
+        c.toBlob(function (bl) {
+          var f = new File([bl], 'sijil-akary-bersedia.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: 'Saya dah jadi Ahli AKARy Bersedia! #AKARKotaRaja' }).catch(function () {});
+          else $('bMuat').click();
+        }, 'image/png');
+      };
+    });
+}
+
+muat();
+if (S.sijil && S.id) vSijil(); else vMula();
+</script>
+</body>
+</html>
