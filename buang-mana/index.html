@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Buang mana?</title>
+<meta name="claude:search" content="A Malay-language one-tap sorting game that takes under a minute. Ten pieces of rubbish drop one by one towards a drain, and the player taps one of two bins, recycling or general waste, before each lands. Misses make the drain rise. Eight out of ten opens level two, a flood game. Sunny cartoon look. Also: permainan kitar semula, waste sorting quiz, casual mobile game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--langit:#ffcf3f;--ink:#2a1a08;--biru:#0f5fb8;--hitam:#2d3138;--merah:#d8232f;--air:#4b7f86}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:var(--langit);color:var(--ink);font:500 17px/1.4 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,.b{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}button,.btn{font:700 20px/1.15 Figtree,system-ui,sans-serif;min-height:60px;border:0;border-radius:18px;padding:12px 16px;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#fff;background:var(--merah);width:100%}
+.dua{background:#fff;color:var(--ink);font-size:17px;min-height:50px}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+section{max-width:520px;height:100%;height:100dvh;margin:auto;display:flex;flex-direction:column}
+#mula,#tamat{padding:20px 20px 24px;gap:14px;text-align:center;overflow-y:auto}
+#mula h1{font-size:60px;padding-top:8px}#tamat h2{font-size:44px;padding-top:8px}
+#mula img,#tamat img{flex:1;min-height:120px;width:100%;object-fit:contain}
+.bwh{display:grid;gap:10px}.besar{font-size:21px;font-weight:700;line-height:1.25}
+#main{overflow:hidden;position:relative}
+#atas{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;font-weight:700}
+#titik{display:flex;gap:5px}#titik i{width:15px;height:15px;border-radius:50%;background:#fff8}#titik .ok{background:#16803f}#titik .x{background:var(--merah)}#titik .kini{box-shadow:0 0 0 3px var(--ink)}
+#babak{flex:1;position:relative;overflow:hidden;min-height:0}
+#rumah{position:absolute;inset:auto 0 24%;width:100%;height:44%;display:block}
+#benda{position:absolute;left:50%;top:0;width:min(42vw,170px);margin-left:calc(min(42vw,170px)/-2);text-align:center;will-change:transform;z-index:2}
+#benda svg,.apung svg{width:100%;display:block;overflow:visible}
+#nama{display:inline-block;background:#fff;border-radius:12px;padding:5px 12px;font-weight:700;font-size:19px;line-height:1.2;white-space:nowrap;position:relative;left:50%;transform:translateX(-50%)}
+#parit{position:absolute;inset:auto 0 0;height:24%;background:#8d8a82;border-top:12px solid #bdb9af}
+#air{position:absolute;inset:auto 0 0;height:22%;background:var(--air);border-top:5px solid #9cc4c4;transition:height .5s}
+.apung{position:absolute;width:54px;top:-30px;transform:rotate(var(--r))}
+#kata{position:absolute;inset:auto 14px 27%;z-index:4;border-radius:18px;padding:14px 16px;color:#fff;text-align:center;font-size:18px;line-height:1.3}
+#kata b{display:block;font:800 27px/1.1 "Baloo 2",sans-serif}#kata.ok{background:#16703a}#kata.x{background:var(--merah)}
+#pilih{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 18px;background:#6b5a3d;z-index:3}
+#pilih button{flex-direction:column;min-height:116px;gap:6px;font-size:20px}#pilih svg{width:46px;height:46px}
+#kitar{background:var(--biru)}#sampah{background:var(--hitam)}#pilih button:active{transform:scale(.96)}#pilih button:disabled{opacity:.55;cursor:default}
+#hulur{position:absolute;inset:0;z-index:9;background:var(--langit);display:grid;align-content:center;gap:18px;padding:24px;text-align:center}#hulur h2{font-size:48px}
+</style></head><body>
+<section id="mula"><h1>Buang mana?</h1><p class="besar">Tekan tong yang betul sebelum sampah jatuh ke longkang.</p><img src="img/mula.webp" alt="Ali"><div class="bwh"><button id="sorang">Main</button><button id="lima" class="dua">Main 5 orang, satu phone</button></div></section>
+<section id="main" hidden>
+<div id="atas"><span id="siapa">Level 1</span><div id="titik" aria-hidden="true"></div></div>
+<div id="babak">
+<svg id="rumah" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-200 200V120q70-60 150-20 60-70 150-10 80-60 160 0 90-50 150 10 80-20 190 20v80z" fill="#e9a92c"/><g><path d="M20 200v-70h110v70z" fill="#fff3d6"/><path d="M6 134l69-46 69 46z" fill="#c4502e"/><path d="M36 200v-44h26v44z" fill="#7a4a2a"/><path d="M80 148h34v26H80z" fill="#5aa0c8"/></g><g><path d="M268 200v-84h112v84z" fill="#f7d9c4"/><path d="M256 104h136v16H256z" fill="#8c3b52"/><path d="M284 136h30v26h-30zM334 136h30v26h-30z" fill="#5aa0c8"/></g><path d="M206 200v-60" stroke="#7a4a2a" stroke-width="10"/><circle cx="206" cy="118" r="34" fill="#4d8b3a"/><circle cx="184" cy="134" r="20" fill="#5c9c46"/></svg>
+<div id="benda"><div id="lukis"></div><span id="nama"></span></div>
+<div id="parit"><div id="air"></div></div>
+<div id="kata" role="status" hidden></div>
+</div>
+<div id="pilih">
+<button id="kitar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-.9 1.8 1.8 0 0 1 0-1.8L7.2 9.5M11 19h8.2a1.8 1.8 0 0 0 1.6-.9 1.8 1.8 0 0 0 0-1.8l-1.2-2.1M14 16l-3 3 3 3M8.3 13.6L7.2 9.5 3.1 10.6M9.3 5.8l1.1-1.9A1.8 1.8 0 0 1 12 3a1.8 1.8 0 0 1 1.5.9l4 6.8M13.4 9.6l4.1 1.1 1.1-4.1"/></svg>Kitar semula</button>
+<button id="sampah"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1.2 15h11.6L19 6M10 11v6M14 11v6"/></svg>Sampah biasa</button>
+</div>
+<div id="hulur" hidden><h2 id="giliran"></h2><p class="besar" id="hulurkata"></p><button id="sedia">Sedia</button></div>
+</section>
+<section id="tamat" hidden><h2 id="tajuk"></h2><p class="besar" id="markah"></p><img id="gmb" alt="Ali"><p id="ajar"></p><div class="bwh"><a id="l2" class="btn" href="https://akarkotaraja.github.io/air-naik/" target="_blank" rel="noopener">Masuk Level 2: Air Naik</a><button id="lagi"></button></div></section>
+<script>
+{
+const $=i=>document.getElementById(i), LEPAS=8;
+// k:1 = kitar semula, k:0 = sampah biasa
+const BENDA=[
+{n:'Botol air plastik',k:1,s:'Bilas dulu, baru kitar.',g:'<path d="M50 6h20v12H50z" fill="#0f5fb8"/><path d="M50 18h20q0 12 10 20v66q0 10-10 10H50q-10 0-10-10V38q10-8 10-20z" fill="#bfe6f5"/><path d="M40 52h40v26H40z" fill="#fff"/><path d="M40 60h40v10H40z" fill="#0f5fb8"/>'},
+{n:'Kulit pisang',k:0,s:'Sisa makanan tak masuk tong kitar semula.',g:'<path d="M52 14h14l4 26q34 14 36 52-26-6-38-30 4 30-8 46-16-16-10-46-14 24-40 28 4-38 36-50z" fill="#ffe14a" stroke="#a87908" stroke-width="4" stroke-linejoin="round"/><path d="M52 10h14v12H52z" fill="#6b4a12"/>'},
+{n:'Tin minuman',k:1,s:'Tin aluminium boleh dikitar.',g:'<path d="M38 14h44l6 12v74l-6 10H38l-6-10V26z" fill="#c9ced4"/><path d="M32 28h56v70H32z" fill="#d8232f"/><path d="M32 72q28-34 56-20v18q-28-14-56 20z" fill="#fff"/><path d="M52 16h16v5H52z" fill="#7b828a"/>'},
+{n:'Tisu dah guna',k:0,s:'Kertas yang dah kotor tak boleh dikitar.',g:'<path d="M22 74q-10-24 14-30 4-26 30-18 26-6 28 20 20 12 6 34-4 24-32 18-34 10-46-24z" fill="#fff" stroke="#b9b2a4" stroke-width="4"/><path d="M44 52q14 8 8 24M70 44q-6 16 10 26M58 88q10-10 22-4" fill="none" stroke="#b9b2a4" stroke-width="4" stroke-linecap="round"/>'},
+{n:'Kotak bersih',k:1,s:'Kering dan bersih, boleh dikitar.',g:'<path d="M14 42l46-18 46 18v48l-46 20-46-20z" fill="#c98f4e"/><path d="M14 42l46 18v50l-46-20z" fill="#b07a3c"/><path d="M14 42l46-18 46 18-46 18z" fill="#dcab6c"/><path d="M34 34l46 18v14l10-4V48L44 30z" fill="#f3dcae"/>'},
+{n:'Kotak pizza berminyak',k:0,s:'Minyak rosakkan kertas. Bahagian yang bersih boleh dikoyak dan dikitar.',g:'<path d="M14 58l10-46h72l10 46z" fill="#f4e6cc" stroke="#a87b45" stroke-width="4"/><path d="M14 58h92v38H14z" fill="#d9b27c" stroke="#a87b45" stroke-width="4"/><path d="M34 74q10-12 20 0t14 10q-18 12-34-10zM74 24q14-2 12 12-16 8-12-12zM40 28q12 0 10 12-14 2-10-12z" fill="#b8842f"/><path d="M82 70l14 18H76z" fill="#e2572b"/>'},
+{n:'Botol kaca',k:1,s:'Kaca boleh dikitar.',g:'<path d="M52 6h16v30q16 8 16 26v42q0 8-8 8H44q-8 0-8-8V62q0-18 16-26z" fill="#2f8a54"/><path d="M50 4h20v12H50z" fill="#e0b23c"/><path d="M36 66h48v26H36z" fill="#fff3d6"/><path d="M44 60v-2q0-8 8-14" stroke="#9ad8b2" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+{n:'Cawan kopi kertas',k:0,s:'Dalamnya bersalut plastik, jadi tak boleh dikitar.',g:'<path d="M30 30h60l-8 82H38z" fill="#fff"/><path d="M33 52h54l-4 34H37z" fill="#a8703a"/><path d="M24 20h72v12H24z" fill="#4b2f1b"/><path d="M34 10h52v11H34z" fill="#4b2f1b"/>'},
+{n:'Surat khabar lama',k:1,s:'Kertas kering boleh dikitar.',g:'<path d="M16 26h78v76H16z" fill="#fffaf0" stroke="#8d8a82" stroke-width="4"/><path d="M94 38h12v58q0 6-6 6h-6z" fill="#d6d1c4" stroke="#8d8a82" stroke-width="4"/><path d="M26 38h58v10H26z" fill="#2d3138"/><path d="M26 58h26v30H26z" fill="#5aa0c8"/><path d="M60 60h24M60 70h24M60 80h24M60 90h16" stroke="#8d8a82" stroke-width="4"/>'},
+{n:'Bungkus keropok',k:0,s:'Plastik bercampur aluminium, susah nak dikitar.',g:'<path d="M26 14h68l-4 10q8 36 0 72l4 12H26l4-12q-8-36 0-72z" fill="#f07818"/><path d="M26 14h68l-4 10H30zM30 96h60l4 12H26z" fill="#b9500a"/><circle cx="60" cy="60" r="23" fill="#fff3d6"/><path d="M46 62q6-18 28-10-4 20-28 10z" fill="#e0a02c"/>'}];
+const svg=b=>`<svg viewBox="0 0 120 120" aria-hidden="true">${b.g}</svg>`;
+const kocok=a=>{for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let set,i,betul,hilang,lima=false,masa,had,jalan=false,akhir=0,tunggu;
+const papar=id=>{for(const s of['mula','main','tamat'])$(s).hidden=s!==id};
+const butang=on=>{$('kitar').disabled=$('sampah').disabled=!on};
+const orang=()=>(i>>1)+1;
+function mula(l){
+  lima=l;i=0;betul=0;hilang=[];
+  // dua yang mudah dahulu, kemudian rawak
+  set=[...kocok(BENDA.slice(0,4)),...kocok(BENDA.slice(4))];
+  $('air').innerHTML='';$('air').style.height='22%';
+  $('titik').innerHTML=set.map(()=>'<i></i>').join('');papar('main');seterus();
+}
+function seterus(){
+  $('kata').hidden=true;
+  if(i>=set.length)return tamat();
+  const b=set[i];$('lukis').innerHTML=svg(b);$('nama').textContent=b.n;
+  $('benda').style.visibility='visible';letak(0);
+  [...$('titik').children].forEach((t,j)=>t.classList.toggle('kini',j===i));
+  $('siapa').textContent=lima?'Orang '+orang():'Level 1';
+  if(lima&&i%2===0){butang(false);$('giliran').textContent='Orang '+orang();$('hulurkata').textContent=i?'Hulur phone. Dua sampah untuk awak.':'Dua sampah seorang. Yang lain boleh tolong jerit.';$('hulur').hidden=false;$('sedia').focus()}
+  else jatuh();
+}
+function letak(p){const jarak=$('babak').clientHeight*.78-$('benda').offsetHeight*.7;$('benda').style.transform=`translateY(${p*jarak}px)`}
+function jatuh(){$('hulur').hidden=true;masa=0;had=i<2?9000:6500;akhir=0;jalan=true;butang(true)}
+function gerak(t){
+  if(jalan){if(akhir)masa+=Math.min(t-akhir,60);akhir=t;letak(Math.min(masa/had,1));if(masa>=had)jawab(-1)}
+  requestAnimationFrame(gerak);
+}
+function jawab(k){
+  if(!jalan)return;jalan=false;butang(false);
+  const b=set[i],ok=k===b.k,t=$('titik').children[i];t.className=ok?'ok':'x';
+  $('benda').style.visibility='hidden';
+  if(ok)betul++;else{hilang.push(b);$('air').style.height=Math.min(22+hilang.length*13,96)+'%';
+    const a=document.createElement('div');a.className='apung';a.style.left=(6+hilang.length*23%76)+'%';a.style.setProperty('--r',(hilang.length%2?-24:20)+'deg');a.innerHTML=svg(b);$('air').append(a)}
+  const w=$('kata');w.className=ok?'ok':'x';
+  w.innerHTML=`<b>${ok?'Betul!':k<0?'Lambat! Masuk longkang.':'Alamak, masuk longkang.'}</b>${ok?'':(b.k?'Kitar semula. ':'Sampah biasa. ')}${b.s}`;w.hidden=false;
+  i++;clearTimeout(tunggu);tunggu=setTimeout(seterus,ok?1300:2800);
+}
+function tamat(){
+  const lulus=betul>=LEPAS;papar('tamat');
+  $('tajuk').textContent=lulus?'Level 1 lepas!':'Sikit lagi!';
+  $('markah').textContent=`${betul} daripada 10 masuk tong yang betul.`;
+  $('gmb').src=lulus?'img/lepas.webp':'img/ulang.webp';
+  $('ajar').textContent=hilang.length?`${hilang.length} sampah masuk longkang. Bila longkang tersumbat, air naik.`:'Longkang bersih, air boleh mengalir.';
+  $('l2').hidden=!lulus;$('lagi').textContent=lulus?'Main lagi':`Cuba lagi, perlu ${LEPAS} betul`;$('lagi').className=lulus?'dua':'';
+}
+$('sorang').onclick=()=>mula(false);$('lima').onclick=()=>mula(true);$('lagi').onclick=()=>mula(lima);
+$('sedia').onclick=jatuh;$('kitar').onclick=()=>jawab(1);$('sampah').onclick=()=>jawab(0);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')jawab(1);if(e.key==='ArrowRight')jawab(0)});
+requestAnimationFrame(gerak);
+}
+</script></body></html>
