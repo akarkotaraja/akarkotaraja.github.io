@@ -128,6 +128,7 @@ function vModul(i) {
 function selesai(i) {
   var v = $('vid'); if (v) v.pause();
   if (!S.tonton[MODUL[i].k]) return;
+  api('kelasModul', { id: S.id, email: S.email, modul: MODUL[i].k }).catch(function () {}); // +5 Jejak setiap modul (27 Dis)
   if (i < MODUL.length - 1) vModul(i + 1); else vNadi();
 }
 
