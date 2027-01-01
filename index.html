@@ -2,9 +2,12 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AKAR - Anak Muda Kota Raja</title>
-<meta name="description" content="Platform kesukarelawanan Gen Z Kota Raja.">
+<meta name="description" content="AKAR, geng sukarelawan anak muda Kota Raja. Tengok program, jadual 2027, main game, dan daftar Team Bonding 29 Januari.">
+<meta property="og:title" content="AKAR - Anak Muda Kota Raja">
+<meta property="og:description" content="Geng anak muda Kota Raja. Datang, cuba, buat sama-sama.">
+<meta property="og:image" content="https://akarkotaraja.github.io/aset/kedai/merch/baju.webp">
 <meta name="theme-color" content="#101318">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
@@ -14,28 +17,146 @@
 <meta name="apple-mobile-web-app-title" content="AKAR">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#101318;color:#eef0f3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100%}
-.wrap{max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px 40px;text-align:center}
-.logo{width:78%;max-width:300px;margin:6px auto 8px;display:block}
-h1{font-size:22px;margin:10px 0 6px}
-p{color:#a6adb8;font-size:15px;line-height:1.5}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px;color:#fff;background:linear-gradient(90deg,#ff9a1f,#ff5a1f,#e11d2e);text-decoration:none}
-.btn.sec{background:#1b2028;border:1px solid #2c333d;color:#eef0f3;font-weight:700}
-.card{background:#171b22;border:1px solid #2a3039;border-radius:16px;padding:16px;margin-top:18px;text-align:left}
-.card h2{font-size:16px;margin-bottom:8px}
-.card ol{padding-left:20px;color:#cfd4db;font-size:15px;line-height:1.7}
-.k{display:inline-block;background:#2a3039;border-radius:6px;padding:0 6px;font-weight:700;color:#fff}
-.hide{display:none}
-.spin{width:38px;height:38px;border:4px solid #2a3039;border-top-color:#ff6a1f;border-radius:50%;animation:s 0.9s linear infinite;margin:26px auto 12px}
+
+@font-face{font-family:Mont;src:url(aset/kedai/arun/Montserrat.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Nunito;src:url(aset/kedai/arun/NunitoSans.woff2) format("woff2");font-weight:200 1000}
+@font-face{font-family:Orb;src:url(aset/kedai/arun/Orbitron.woff2) format("woff2");font-weight:400 900}
+:root{--krim:#fff8e4;--gelap:#101318;--merah:#e11d2e;--oren:#ff7a12;--kuning:#ffc928;--hijau:#2f9e5b;--garis:#ecdfbf;--lembut:#5b5547;
+--ali:#FF7A12;--sarah:#FF9FBE;--danish:#4AA8FF;--priya:#FFC928;--arun:#7ED492;--mei:#A88BF0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--krim);color:var(--gelap);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mont,sans-serif;line-height:1.08;margin:0 0 12px}
+h2{font-size:clamp(28px,6vw,44px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0 0 12px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.isi{max-width:1160px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--gelap);color:#fff}
+header .isi{display:flex;align-items:center;gap:14px;padding-block:8px}
+header img{height:40px;width:auto}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font:800 14px Mont,sans-serif;padding:11px 12px;border-radius:99px;color:#d9dde3}
+nav a.aktif{background:#fff;color:var(--gelap)}
+.app{flex:none;font:800 13px Mont,sans-serif;color:#fff;text-decoration:none;border:1.5px solid #4a505a;border-radius:99px;padding:9px 12px}
+@media(max-width:720px){header .isi{flex-wrap:wrap;gap:6px 10px}header img{height:34px}nav{order:3;flex-basis:100%;margin:0 -6px}.app{margin-left:auto}}
+.btn{display:inline-block;background:var(--merah);color:#fff;text-decoration:none;font:900 18px Mont,sans-serif;padding:16px 26px;border-radius:99px;border:3px solid var(--gelap);box-shadow:0 5px 0 var(--gelap);cursor:pointer}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--oren);outline-offset:2px}
+.btn2{display:inline-block;font:800 15px Mont,sans-serif;color:var(--gelap);text-decoration:none;border:2.5px solid var(--gelap);border-radius:99px;padding:11px 18px;background:#fff}
+section.hal{display:none}section.hal.tunjuk{display:block}
+.band{padding:56px 0}
+.band.putih{background:#fff}.band.gelap{background:var(--gelap);color:#fff}.band.oren{background:var(--oren);color:var(--gelap)}
+.sub{font-size:18px;color:var(--lembut);max-width:62ch}
+.gelap .sub{color:#c4c9d1}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;text-align:center;background:url(aset/kedai/arun/lorong-lebar.webp) 50% 100%/cover;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 66% 48% at 50% 34%,#fff8e4f4 0,#fff8e4b8 55%,#fff8e400 100%)}
+.hero>*{position:relative}
+.tajuk{font-family:Orb,Mont,sans-serif;font-weight:900;font-size:clamp(44px,11vw,92px);line-height:.95;margin:34px 0 14px;color:#fff;-webkit-text-stroke:3px var(--gelap);paint-order:stroke fill;text-shadow:0 5px 0 var(--merah)}
+.tajuk span{display:block;color:var(--kuning)}
+.hero .ayat{font-size:clamp(17px,2.4vw,21px);font-weight:600;max-width:34ch;margin:0 auto 18px;padding:0 16px}
+.ejen{display:flex;justify-content:center;align-items:flex-end;gap:0;margin-top:auto;width:100%;max-width:900px;padding:0 10px}
+.ejen img{height:min(42vh,380px);width:auto;margin:0 -8px}
+.ejen img:nth-child(odd){transform:translateY(6px)}
+@media(max-width:600px){.ejen img{height:32vh;margin:0 -14px}}
+/* grid */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.kad{background:#fff;border:2.5px solid var(--gelap);border-radius:20px;padding:18px;box-shadow:0 5px 0 var(--gelap)}
+.kad.foto{padding:0;overflow:hidden}.kad.foto img{width:100%;aspect-ratio:16/10;object-fit:cover}.kad.foto .t{padding:14px 16px}
+.gelap .kad{color:var(--gelap)}
+.pil{display:inline-block;font:800 12px Mont,sans-serif;padding:4px 10px;border-radius:99px;background:var(--gelap);color:#fff;margin-bottom:8px}
+.pil.h{background:var(--hijau)}.pil.k{background:var(--kuning);color:var(--gelap)}.pil.g{background:#8a8579}
+.dua{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.nombor{font:900 clamp(46px,9vw,72px)/1 Mont,sans-serif;color:var(--merah)}
+.gelap .nombor{color:var(--kuning)}
+/* langkah */
+.langkah{display:grid;gap:12px;counter-reset:l}
+.langkah>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2.5px solid var(--gelap);border-radius:18px;padding:14px 16px}
+.langkah b.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--merah);color:#fff;display:grid;place-items:center;font:900 17px Mont,sans-serif}
+/* jadual */
+.bulan{font:900 15px Mont,sans-serif;margin:26px 0 10px;color:var(--lembut)}
+.acara{display:grid;grid-template-columns:76px 1fr;gap:14px;background:#fff;border:2.5px solid var(--gelap);border-radius:18px;padding:14px;margin-bottom:10px;align-items:center}
+.tarikh{background:var(--gelap);color:#fff;border-radius:14px;text-align:center;padding:8px 4px;font-family:Mont,sans-serif}
+.tarikh b{display:block;font-size:28px;line-height:1}.tarikh small{font-weight:800;font-size:12px}
+.acara.tb{background:var(--kuning)}.acara.tb .tarikh{background:var(--merah)}
+.acara.rehat{background:transparent;border-style:dashed}
+.acara p{margin:2px 0 0;color:var(--lembut);font-size:15px}
+/* bar */
+.bar{height:22px;background:#fff3;border-radius:99px;overflow:hidden;border:2px solid #fff}
+.bar i{display:block;height:100%;background:var(--kuning)}
+.baris{display:grid;gap:8px}
+.baris div{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center;font-weight:700}
+.baris span.b{height:16px;border-radius:99px;background:var(--oren)}
+/* video */
+.vid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:2.5px solid var(--gelap);background:#000}
+.pangkat{display:flex;flex-wrap:wrap;gap:8px}
+.pangkat{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.pangkat div{background:#fff;border:2.5px solid var(--gelap);border-radius:18px;padding:12px;text-align:center}.pangkat img{width:64px;height:64px;margin:0 auto 6px;object-fit:contain}.pangkat b{display:block;font:900 16px Mont,sans-serif}.pangkat small{color:var(--lembut);font-size:13px}
+.ejenG{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}.ejenG>div{background:#fff;border:2.5px solid var(--gelap);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--gelap)}.ejenG .fig{height:230px;display:flex;align-items:flex-end;justify-content:center;padding-top:10px}.ejenG .fig img{height:220px;width:auto}.ejenG .t{padding:12px 14px}.ejenG .nm{display:inline-block;font:900 17px Mont,sans-serif;padding:3px 12px;border-radius:99px;color:#101318;margin-bottom:6px}.ejenG p{margin:0;font-size:15px;color:var(--lembut)}
+@media(max-width:600px){.ejenG{grid-template-columns:repeat(2,minmax(0,1fr))}.ejenG .fig{height:180px}.ejenG .fig img{height:170px}.ejenG .t{padding:10px}}
+.kc{display:flex;flex-wrap:wrap;gap:8px}.kc img{width:64px;height:64px}
+.mentor{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.mentor div{background:#fff;border:2.5px dashed #8a8579;border-radius:18px;padding:14px;text-align:center;color:var(--lembut)}
+.mentor div b{display:block;width:74px;height:74px;border-radius:50%;background:#eee6d2;margin:0 auto 8px}
+details{background:#fff;border:2.5px solid var(--gelap);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+summary{font:800 17px Mont,sans-serif;cursor:pointer}
+details p{margin:10px 0 0}
+.sosial{display:flex;flex-wrap:wrap;gap:10px}
+footer{background:var(--gelap);color:#c4c9d1;padding:34px 0 40px;font-size:14px}
+footer img{height:44px;width:auto;margin-bottom:10px}
+.nota{font-size:13px;color:var(--lembut);margin-top:10px}
+.tengah{text-align:center}
+
+/* desktop + Ejen interaktif */
+#rak{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.vid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),320px));justify-content:center}
+.ejen button{background:none;border:0;padding:0;margin:0 -8px;cursor:pointer;position:relative}
+.ejen button img{height:min(42vh,380px);width:auto;transition:transform .2s}
+.ejen button:hover img,.ejen button:focus-visible img{transform:translateY(-8px) scale(1.03)}
+.ejen button:nth-child(odd){transform:translateY(6px)}
+.gel{position:absolute;left:50%;bottom:calc(100% - 70px);transform:translateX(-50%);width:max-content;max-width:190px;background:#fff;border:2.5px solid var(--gelap);border-radius:16px;padding:8px 12px;font:700 14px/1.3 Nunito,sans-serif;color:var(--gelap);text-align:left;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+.gel b{display:inline-block;font-family:Mont,sans-serif;padding:1px 8px;border-radius:99px;margin-bottom:3px}
+.ejen button.buka .gel{opacity:1}
+@media(hover:hover){.ejen button:hover .gel{opacity:1}}
+@media(max-width:600px){.ejen button{margin:0 -14px}.ejen button img{height:32vh}.gel{max-width:140px;font-size:12px}}
+.geng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:center}
+@media(max-width:760px){.geng{grid-template-columns:1fr}}
+.muka{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.muka button{border:3px solid transparent;border-radius:50%;padding:2px;background:none;cursor:pointer;width:72px;height:72px}
+.muka button img{width:100%;height:100%}
+.muka button[aria-pressed=true]{border-color:var(--gelap);transform:scale(1.08)}
+.pentas{border-radius:28px;border:3px solid var(--gelap);min-height:380px;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden;transition:background .3s}
+.pentas img{max-height:360px;width:auto}
+.pentas .tag{position:absolute;top:16px;left:16px;background:#fff;border:2.5px solid var(--gelap);border-radius:99px;padding:6px 14px;font:900 15px Mont,sans-serif}
+.intip{display:none}
+@media(min-width:900px){.intip{display:block;position:absolute;right:max(18px,calc(50% - 600px));bottom:0;height:300px;width:auto;pointer-events:none}.band.rel{position:relative;overflow:hidden}.band.rel .isi>*{max-width:760px}}
+@media(prefers-reduced-motion:reduce){.ejen button img,.pentas{transition:none}}
+
+.hide{display:none!important}
+.shell{background:#101318;color:#eef0f3;min-height:100vh;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.shell .wrap{max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px 40px;text-align:center}
+.shell .logo{width:78%;max-width:300px;margin:6px auto 8px;display:block}
+.shell h1{font-size:22px;margin:10px 0 6px;font-family:inherit}
+.shell p{color:#a6adb8;font-size:15px;line-height:1.5}
+.shell .btn{display:block;width:100%;border:0;box-shadow:none;border-radius:14px;padding:15px 16px;font:800 17px system-ui,sans-serif;cursor:pointer;margin-top:12px;color:#fff;background:linear-gradient(90deg,#ff9a1f,#ff5a1f,#e11d2e);text-decoration:none}
+.shell .btn.sec{background:#1b2028;border:1px solid #2c333d;color:#eef0f3;font-weight:700}
+.shell .card{background:#171b22;border:1px solid #2a3039;border-radius:16px;padding:16px;margin-top:18px;text-align:left}
+.shell .card h2{font-size:16px;margin-bottom:8px;font-family:inherit}
+.shell .card ol{padding-left:20px;color:#cfd4db;font-size:15px;line-height:1.7}
+.shell .k{display:inline-block;background:#2a3039;border-radius:6px;padding:0 6px;font-weight:700;color:#fff}
+.shell .spin{width:38px;height:38px;border:4px solid #2a3039;border-top-color:#ff6a1f;border-radius:50%;animation:s 0.9s linear infinite;margin:26px auto 12px}
 @keyframes s{to{transform:rotate(360deg)}}
-.small{font-size:13px;color:#7d8590;margin-top:16px}
+.shell .small{font-size:13px;color:#7d8590;margin-top:16px}
 </style>
 </head>
 <body>
-<div class="wrap" id="muat"><img class="logo" src="logo.jpg" alt="AKAR"><div class="spin"></div><p id="muatT">Memuatkan AKAR...</p></div>
 
-<div class="wrap hide" id="pasang">
+<div class="shell" id="muat"><div class="wrap"><img class="logo" src="logo.jpg" alt="AKAR"><div class="spin"></div><p id="muatT">Memuatkan AKAR...</p></div></div>
+
+<div class="shell hide" id="pasang"><div class="wrap">
   <img class="logo" src="logo.jpg" alt="AKAR Anak Muda Kota Raja">
   <h1>Pasang app AKAR di telefon anda</h1>
   <p>Ikon AKAR akan ada di skrin utama. Sekali tekan terus masuk, macam app biasa.</p>
@@ -66,8 +187,332 @@ p{color:#a6adb8;font-size:15px;line-height:1.5}
 
   <button class="btn sec" id="btnTerus">Buka AKAR tanpa pasang</button>
   <p class="small">Mata bukan wang. AKAR ialah platform kesukarelawanan anak muda Kota Raja.</p>
-</div>
+</div></div>
 
+<div id="kedai" class="hide">
+
+<header><div class="isi">
+  <a href="#utama"><img src="aset/kedai/arun/logo-akar.webp" alt="AKAR Anak Muda Kota Raja"></a>
+  <nav id="nav">
+    <a href="#utama">Utama</a><a href="#tentang">Apa itu AKAR</a><a href="#program">Program</a><a href="#jadual">Jadual 2027</a><a href="#prestasi">Prestasi</a><a href="#main">Main &amp; ikut</a><a href="#team-bonding">Team Bonding</a>
+  </nav>
+  <a class="app" href="?app=1">Dah ahli? Buka app</a>
+</div></header>
+
+<!-- ============ UTAMA ============ -->
+<section class="hal" id="h-utama">
+  <div class="hero">
+    <h1 class="tajuk">TEROKA<span>MISI ANDA</span></h1>
+    <p class="ayat">Geng anak muda Kota Raja. Datang, cuba, buat sama-sama. Belajar skil baru, kenal orang baru, dan bantu tempat kita.</p>
+    <button class="btn" id="tengok" type="button">Tengok apa AKAR buat</button>
+    <p class="ayat" style="margin-top:12px;font-size:15px">Tak perlu daftar untuk tengok-tengok.</p>
+    <div class="ejen" id="ejen"></div>
+  </div>
+  <div class="band putih"><div class="isi">
+    <h2>AKAR dalam satu minit</h2>
+    <div class="grid" id="ringkas"></div>
+  </div></div>
+  <div class="band"><div class="isi">
+    <h2>Masuk, tengok-tengok dulu</h2>
+    <div class="grid" id="rak"></div>
+    <div class="sosial" style="margin-top:18px"><a class="btn" href="buang-mana/">▶ Main game</a><a class="btn2" href="https://www.tiktok.com/@akarkotaraja">Tengok TikTok AKAR</a></div>
+    <div class="kad" style="margin-top:20px;background:var(--kuning)"><h3>Sasaran: 40 muka baharu di Team Bonding 29 Januari</h3><p style="margin:0;font-weight:700" id="kira"></p></div>
+  </div></div>
+  <div class="band putih"><div class="isi geng">
+    <div class="pentas" id="pentas"></div>
+    <div>
+      <h2>Anda geng siapa?</h2>
+      <p class="sub">Enam Ejen AKARy, enam jenis orang. Tekan muka untuk kenal.</p>
+      <div class="muka" id="muka"></div>
+      <div id="gengT"></div>
+    </div>
+  </div></div>
+  <div class="band gelap" id="utama-merch"><div class="isi dua">
+    <img src="aset/kedai/merch/baju.webp" alt="Baju AKAR, depan dan belakang" style="max-height:520px;margin:auto;border-radius:20px">
+    <div>
+      <div class="pil k">Merch AKAR</div>
+      <h2>Baju AKAR. Tak dijual.</h2>
+      <p class="sub">Baju ni hanya untuk AKARy. Setiap peserta Team Bonding Batch 2 dapat satu.</p>
+      <h3 style="margin-top:22px">Akan datang: keychain Ejen AKARy</h3>
+      <div class="kc" id="kc"></div>
+      <p class="nota" style="color:#c4c9d1">Merch lain seperti keychain dan tote bag akan dibuka bila AKARy lebih 100 orang.</p>
+      <a class="btn" href="#team-bonding" style="margin-top:14px">Saya nak baju AKAR</a>
+    </div>
+  </div></div>
+  <div class="band putih"><div class="isi dua">
+    <div>
+      <div class="pil">Seterusnya</div>
+      <h2>Team Bonding Batch 2, Jumaat 29 Januari</h2>
+      <p class="sub">8:30 malam di Pejabat Ahli Majlis MPP Zon 11, atas ARR Berjaya Park. Malam ni anda kenal geng, dapat AKAR ID dan mula pilih program.</p>
+      <a class="btn" href="#team-bonding">Tengok butiran</a>
+    </div>
+    <img src="aset/kedai/dewan.webp" alt="Suasana Team Bonding AKAR" style="border-radius:20px;border:2.5px solid var(--gelap)">
+  </div></div>
+  <div class="band gelap"><div class="isi">
+    <h2>Lihat sendiri</h2>
+    <p class="sub">Dua video pendek daripada AKARy sendiri.</p>
+    <div class="vid">
+      <video controls playsinline preload="none" poster="aset/kedai/vid-ngopi.webp" src="media/laman/dari-3-orang.mp4"></video>
+      <video controls playsinline preload="none" poster="aset/kedai/vid-aizzat.webp" src="media/laman/aizzat-tanpa-cta.mp4"></video>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ TENTANG ============ -->
+<section class="hal" id="h-tentang">
+  <div class="band"><div class="isi dua">
+    <div>
+      <h2>Apa itu AKAR?</h2>
+      <p class="sub">AKAR (Anak Muda Kota Raja) ialah kelab penyokong dan sukarelawan anak muda. Kami lepak, belajar skil, dan buat program untuk komuniti Kota Raja. Idea program datang daripada ahli sendiri.</p>
+      <p class="sub">Ahli AKAR dipanggil <b>AKARy</b>. Umur 16 tahun ke atas. Tinggal luar Kota Raja pun boleh sertai, asalkan anda nak berkhidmat untuk Kota Raja.</p>
+    </div>
+    <img src="aset/kedai/pelancaran.webp" alt="Malam pelancaran AKAR, 18 Disember 2026" style="border-radius:20px;border:2.5px solid var(--gelap)">
+  </div></div>
+  <div class="band putih"><div class="isi">
+    <h2>Macam mana AKAR berjalan</h2>
+    <div class="langkah" id="cara"></div>
+  </div></div>
+  <div class="band"><div class="isi">
+    <h2>Enam pangkat AKARy</h2>
+    <p class="sub">Setiap kali anda hadir program, ajak kawan atau siapkan modul Kelas AKARy, anda kumpul Jejak. Bila Jejak cukup, pangkat naik.</p>
+    <div class="pangkat" id="pangkat"></div>
+  </div></div>
+  <div class="band oren"><div class="isi">
+    <h2>Enam Ejen AKARy</h2>
+    <p class="sub" style="color:var(--gelap)">Watak kartun yang bantu terangkan AKAR dalam poster dan video. Anda geng siapa?</p>
+    <div class="ejenG" id="ejenG"></div>
+  </div></div>
+</section>
+
+<!-- ============ PROGRAM ============ -->
+<section class="hal" id="h-program">
+  <div class="band"><div class="isi">
+    <h2>Program AKAR</h2>
+    <p class="sub">Semua program dicadangkan oleh AKARy. Bila cukup AJK, program dapat <b>Lampu Hijau</b> dan terus jalan. Anda boleh masuk sebagai AJK atau sebagai peserta.</p>
+    <div class="grid" id="senaraiProgram"></div>
+  </div></div>
+  <div class="band putih"><div class="isi">
+    <h2>Dah berjaya dilaksanakan</h2>
+    <p class="sub">Program yang AKARy dah siapkan sejak pelancaran.</p>
+    <div class="grid" id="siap2"></div>
+  </div></div>
+  <div class="band"><div class="isi">
+    <h2>Ada idea program sendiri?</h2>
+    <p class="sub">Dalam app AKAR, mana-mana AKARy boleh cadang program. Moderator bantu semak kertas, dan AKARy lain pilih nak jadi AJK.</p>
+    <a class="btn2" href="?app=1">Buka app AKAR</a>
+  </div></div>
+</section>
+
+<!-- ============ JADUAL ============ -->
+<section class="hal" id="h-jadual">
+  <div class="band rel"><img class="intip" src="aset/kedai/emosi/mei-berfikir.webp" alt="" style="position:fixed;bottom:0"><div class="isi">
+    <h2>Jadual AKAR 2027</h2>
+    <p class="sub">Program yang dah ada tarikh. Program baharu ditambah bila dapat Lampu Hijau.</p>
+    <div id="jadual"></div>
+  </div></div>
+</section>
+
+<!-- ============ PRESTASI ============ -->
+<section class="hal" id="h-prestasi">
+  <div class="band gelap"><div class="isi">
+    <h2>Dua minggu pertama AKAR</h2>
+    <p class="sub">AKAR dilancarkan pada 18 Disember 2026. Ini yang AKARy dah buat sejak itu.</p>
+    <div class="grid" id="angka" style="margin-top:20px"></div>
+    <h3 style="margin-top:34px">Sasaran AKAR 2027</h3>
+    <div class="baris" id="sasaran"></div>
+  </div></div>
+  <div class="band rel"><img class="intip" src="aset/kedai/emosi/priya-ketawa.webp" alt=""><div class="isi">
+    <h2>Program yang dah siap</h2>
+    <div class="grid" id="siap"></div>
+  </div></div>
+  <div class="band putih"><div class="isi">
+    <h2>Ikuti AKAR</h2>
+    <p class="sub">Semua cerita AKARy kami kongsi di sini. Like, komen dan share, sebab itu bantu lebih ramai anak muda kenal AKAR.</p>
+    <div class="sosial">
+      <a class="btn2" href="https://www.instagram.com/akarkotaraja/">Instagram @akarkotaraja</a>
+      <a class="btn2" href="https://www.tiktok.com/@akarkotaraja">TikTok @akarkotaraja</a>
+      <a class="btn2" href="https://www.threads.net/@akarkotaraja">Threads @akarkotaraja</a>
+      <a class="btn2" href="https://www.facebook.com/profile.php?id=61597985821264">Facebook AKAR</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ MAIN & IKUT ============ -->
+<section class="hal" id="h-main">
+  <div class="band oren"><div class="isi dua">
+    <div>
+      <h2>Main dulu. Tak perlu daftar.</h2>
+      <p class="sub" style="color:var(--gelap)"><b>Buang mana?</b> Game pendek tentang sampah dan longkang di kawasan kita. Boleh kalahkan longkang ni?</p>
+      <a class="btn" href="buang-mana/">▶ Main game</a>
+    </div>
+    <img src="aset/kedai/arun/kerja-ali.webp" alt="Ali, Ejen AKARy" style="max-height:300px;margin:auto">
+  </div></div>
+  <div class="band gelap"><div class="isi">
+    <h2>Tengok video AKAR</h2>
+    <p class="sub">Video lepak, program dan AKARy bercerita. Follow supaya tak terlepas.</p>
+    <div class="sosial">
+      <a class="btn" href="https://www.tiktok.com/@akarkotaraja">TikTok @akarkotaraja</a>
+      <a class="btn2" href="https://www.instagram.com/akarkotaraja/">Instagram</a>
+      <a class="btn2" href="https://www.threads.net/@akarkotaraja">Threads</a>
+      <a class="btn2" href="https://www.facebook.com/profile.php?id=61597985821264">Facebook AKAR</a>
+    </div>
+  </div></div>
+  <div class="band"><div class="isi">
+    <h2>Lagi benda boleh buat</h2>
+    <div class="grid">
+      <div class="kad"><h3>Tonton Kelas AKARy</h3><p>Video pendek tentang jadi sukarelawan. Sijil selepas 5 modul.</p><a class="btn2" href="kelas">Buka Kelas</a></div>
+      <div class="kad"><h3>Cadang idea program</h3><p>Ada idea untuk Kota Raja? AKARy boleh cadang terus dalam app.</p><a class="btn2" href="?app=1">Buka app</a></div>
+      <div class="kad"><h3>Jumpa kami</h3><p>Team Bonding Batch 2, Jumaat 29 Januari, 8:30 malam.</p><a class="btn2" href="#team-bonding">Tengok butiran</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ TEAM BONDING ============ -->
+<section class="hal" id="h-team-bonding">
+  <div class="band"><div class="isi dua">
+    <div>
+      <div class="pil k">Batch 2</div>
+      <h2>Team Bonding, Jumaat 29 Januari 2027</h2>
+      <p class="sub"><b>8:30 hingga 11 malam</b><br>Pejabat Ahli Majlis MPP Zon 11, atas ARR Berjaya Park</p>
+      <p class="sub">Ini pintu masuk AKAR. Datang sorang pun boleh, bawa kawan lagi best.</p>
+      <a class="btn" href="?app=1">🌱 Daftar Team Bonding</a>
+      <p class="nota">Borang pendek, lebih kurang 1 minit.</p>
+    </div>
+    <img src="aset/kedai/ngopi.webp" alt="AKARy lepak bersama" style="border-radius:20px;border:2.5px solid var(--gelap)">
+  </div></div>
+  <div class="band putih"><div class="isi">
+    <h2>Apa jadi malam tu</h2>
+    <div class="langkah" id="tbLangkah"></div>
+  </div></div>
+  <div class="band rel"><img class="intip" src="aset/kedai/emosi/sarah-berfikir.webp" alt=""><div class="isi">
+    <h2>Soalan lazim</h2>
+    <div id="soalan"></div>
+    <div class="tengah" style="margin-top:22px"><a class="btn" href="?app=1">Saya nak datang Team Bonding</a></div>
+  </div></div>
+</section>
+
+<footer><div class="isi">
+  <img src="aset/kedai/arun/logo-akar.webp" alt="AKAR">
+  <p>AKAR, Anak Muda Kota Raja. Instagram, TikTok dan Threads: @akarkotaraja. Facebook: AKAR</p>
+  <p><a href="?app=1">Buka app AKAR</a> · <a href="?pasang=1">Pasang app di telefon</a></p>
+</div></footer>
+
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const ejen = ['arun','sarah','ali','priya','danish','mei'];
+
+
+const ringkas = [
+  ['Lepak dan kenal geng', 'Jum Ngopi, tengok wayang sama-sama, sembang santai. Tak perlu kenal sesiapa dulu.', 'kerja-priya'],
+  ['Belajar skil baru', 'Kelas AKARy dan kerja sebenar sebagai AJK: bajet, poster, urus orang.', 'kerja-mei'],
+  ['Bantu tempat kita', 'Sekolah, tabika, surau dan kampung di Kota Raja. Idea program datang daripada AKARy.', 'kerja-arun']
+];
+$('tengok').addEventListener('click', () => $('rak').scrollIntoView({block:'start'}));
+const t = new Date(), tb2 = new Date(2027, 0, 29), hari = Math.round((tb2 - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+$('kira').textContent = hari > 0 ? `Lagi ${hari} hari. Jom jadi salah seorang.` : hari === 0 ? 'Malam ni!' : 'Terima kasih kepada semua yang datang.';
+$('kc').innerHTML = ['ali','sarah','danish','priya','arun','mei-ling'].map(n => `<img src="aset/kedai/merch/kc-${n}.webp" alt="">`).join('');
+$('ringkas').innerHTML = ringkas.map(r => `<div class="kad"><img src="aset/kedai/arun/${r[2]}.webp" alt="" style="height:150px;width:auto;margin:0 auto 10px"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+
+const rak = [['#tentang','Apa itu AKAR','Siapa kami, macam mana berjalan, dan pangkat AKARy.','kerja-sarah'],['#program','Program','Apa yang AKARy buat untuk Kota Raja.','kerja-arun'],['#jadual','Jadual 2027','Semua tarikh dalam satu senarai.','kerja-mei'],['#prestasi','Prestasi','Apa dah jadi sejak pelancaran, dan sasaran kami.','kerja-priya'],['#main','Main & ikut','Game, TikTok dan Kelas AKARy.','kerja-danish'],['#team-bonding','Team Bonding','Pintu masuk AKAR, 29 Januari.','jalan-ali']];
+$('rak').innerHTML = rak.map(r => `<a class="kad" href="${r[0]}" style="text-decoration:none;display:flex;gap:12px;align-items:center"><img src="aset/kedai/arun/${r[3]}.webp" alt="" style="width:84px;height:84px;object-fit:contain;flex:none"><div><h3 style="margin-bottom:4px">${r[1]} →</h3><p style="margin:0;color:var(--lembut)">${r[2]}</p></div></a>`).join('');
+const cara = [
+  ['Datang Team Bonding', 'Kenal geng, dapat AKAR ID dan baju AKAR.'],
+  ['Pilih program', 'Dalam app AKAR, pilih nak jadi AJK atau peserta. Pilih yang sesuai dengan masa anda.'],
+  ['Buat sama-sama', 'Program jalan bila cukup AJK. Moderator bantu dari belakang.'],
+  ['Kumpul Jejak, naik pangkat', 'Hadir program, ajak kawan, siapkan modul Kelas. Setiap satu tambah Jejak.']
+];
+$('cara').innerHTML = cara.map((c, i) => `<div><b class="n">${i + 1}</b><div><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join('');
+
+$('pangkat').innerHTML = [['tunas','Tunas','Baru masuk'],['akar','Akar','100 Jejak + 2 misi'],['tunjang','Tunjang','Aktif dalam banyak misi'],['pohon','Pohon','Layak mohon program luar negara'],['rimba','Rimba','Mentor kepada AKARy lain'],['lejen','Lejen','Disahkan moderator']].map(p => `<div><img src="aset/kedai/pangkat/${p[0]}.webp" alt=""><b>${p[1]}</b><small>${p[2]}</small></div>`).join('');
+const ejenInfo0 = 1;
+const ejenInfo = [['ali','Ali','Ketua Misi','#FF7A12','Dia yang mula dulu. Ajak semua turun padang.'],['sarah','Sarah','Web Designer','#FF9FBE','Jaga app dan laman AKAR. Sangkut masa daftar? Dia tolong.'],['danish','Danish','Video Creator','#4AA8FF','Kamera sentiasa on. Rakam setiap momen AKARy.'],['priya','Priya','Community','#FFC928','Jaga geng dan balas mesej. Tiada siapa tertinggal.'],['arun','Arun','Graphic Designer','#7ED492','Reka poster, baju dan merch AKAR.'],['mei','Mei Ling','Marketing','#A88BF0','Sebar cerita AKAR di TikTok, IG dan Threads.']];
+const kataHero = {ali:'Jom, misi pertama kita!',sarah:'Daftar dalam 1 minit je.',danish:'Senyum, saya rakam!',priya:'Datang sorang pun ok.',arun:'Nak tengok baju AKAR?',mei:'Follow TikTok kita!'};
+const urutHero = ['arun','sarah','ali','priya','danish','mei'];
+$('ejen').innerHTML = urutHero.map(n => { const e = ejenInfo.find(x => x[0] === n); return `<button type="button" aria-label="${e[1]}, ${e[2]}"><span class="gel"><b style="background:${e[3]}">${e[1]}</b><br>${kataHero[n]}</span><img src="aset/kedai/arun/jalan-${n}.webp" alt=""></button>`; }).join('');
+$('ejen').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const on = !b.classList.contains('buka'); $('ejen').querySelectorAll('button').forEach(x => x.classList.remove('buka')); if (on) b.classList.add('buka'); });
+const gengInfo = {ali:['Kalau anda suka mula dulu dan ajak orang.','#team-bonding','Jom datang Team Bonding'],sarah:['Kalau anda suka susun benda dan teknologi.','#tentang','Tengok cara AKAR berjalan'],danish:['Kalau anda suka rakam dan edit video.','#main','Tengok video AKAR'],priya:['Kalau anda suka jaga kawan dan sembang.','#program','Tengok program AKAR'],arun:['Kalau anda suka lukis dan reka.','#utama-merch','Tengok baju AKAR'],mei:['Kalau anda suka media sosial.','#main','Follow AKAR']};
+function pilihGeng(n) {
+  const e = ejenInfo.find(x => x[0] === n), g = gengInfo[n];
+  $('pentas').style.background = e[3];
+  $('pentas').innerHTML = `<span class="tag">${e[1]} · ${e[2]}</span><img src="aset/kedai/emosi/${n}-ketawa.webp" alt="${e[1]} ketawa">`;
+  $('gengT').innerHTML = `<h3 style="font-size:26px">Geng ${e[1]}</h3><p class="sub">${e[4]} ${g[0]}</p><a class="btn" href="${g[1]}">${g[2]}</a>`;
+  $('muka').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === n));
+}
+$('muka').innerHTML = ejenInfo.map(e => `<button type="button" data-n="${e[0]}" aria-label="${e[1]}" style="background:${e[3]}"><img src="aset/kedai/merch/kc-${e[0] === 'mei' ? 'mei-ling' : e[0]}.webp" alt=""></button>`).join('');
+$('muka').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) pilihGeng(b.dataset.n); });
+pilihGeng('ali');
+$('ejenG').innerHTML = ejenInfo.map(e => `<div><div class="fig" style="background:${e[3]}"><img src="aset/kedai/arun/jalan-${e[0]}.webp" alt="${e[1]}"></div><div class="t"><span class="nm" style="background:${e[3]}">${e[1]}</span><h3 style="font-size:16px;margin-bottom:4px">${e[2]}</h3><p>${e[4]}</p></div></div>`).join('');
+
+const program = [
+  ['h','Lampu Hijau','Ceria 1st Day Tabika Kemas','Isnin 4 Jan 2027, Tabika Kemas Seri Gambut. Peralatan sekolah dan sarapan untuk murid tabika.'],
+  ['h','Lampu Hijau','Kem Digital Remaja','Sabtu 30 Jan 2027, Pejabat MPP Zon 11. Butiran menyusul.'],
+  ['h','Lampu Hijau','Kem Anak Soleh','Sabtu 20 Mac 2027, Surau Ubudiah. Ajar fardhu ain kepada murid sekolah.'],
+  ['k','Akan datang','Team Bonding Batch 2','Jumaat 29 Jan 2027, 8:30 malam. Pintu masuk untuk AKARy baharu.'],
+  ['k','Cari AJK','Together: Ramadan Potluck','Sabtu 27 Feb 2027. Berbuka puasa potluck, semua bawa juadah. Nak jadi AJK? Masuk app.'],
+  ['k','Cari AJK','Camping di Sungai','Sabtu 17 Apr 2027. Lepak, bertukar idea bersama wanita muda Kota Raja. Nak jadi AJK? Masuk app.']
+];
+$('senaraiProgram').innerHTML = program.map(p => `<div class="kad"><span class="pil ${p[0]}">${p[1]}</span><h3>${p[2]}</h3><p>${p[3]}</p></div>`).join('');
+
+const jadual = [
+  ['Januari', [
+    ['4','Isn','Ceria 1st Day Tabika Kemas Seri Gambut','Tabika Kemas Seri Gambut',''],
+    ['29','Jum','Team Bonding Batch 2','8:30 malam, Pejabat MPP Zon 11. Pintu masuk AKAR.','tb'],
+    ['30','Sab','Kem Digital Remaja','Pejabat MPP Zon 11. Butiran menyusul','']]],
+  ['Februari', [
+    ['','','Ramadan dan Raya','Tiada Team Bonding dari awal Februari hingga Mac','rehat']]],
+  ['Mac', [['20','Sab','Kem Anak Soleh','Surau Ubudiah','']]],
+  ['April', [
+    ['','','Team Building 1','Untuk semua AKARy. Tarikh akan diumumkan','tb']]],
+  ['Julai dan Ogos', [['','','Team Building 2','Tarikh akan diumumkan','tb'],['','','Sasaran 300 AKARy','Menjelang Ogos 2027','rehat']]]
+];
+$('jadual').innerHTML = jadual.map(b => `<div class="bulan">${b[0]}</div>` + b[1].map(a => `<div class="acara ${a[4]}"><div class="tarikh">${a[0] ? `<b>${a[0]}</b><small>${a[1]}</small>` : '<small>TBA</small>'}</div><div><h3 style="margin:0">${a[2]}</h3><p>${a[3]}</p></div></div>`).join('')).join('');
+
+const angka = [['48','AKARy dapat AKAR ID pada malam pelancaran (sasaran 30)'],['9','program dicadangkan AKARy pada malam pelancaran'],['30','murid dapat set sekolah baharu'],['4','program dah siap dalam dua minggu']];
+$('angka').innerHTML = angka.map(a => `<div class="kad"><div class="nombor">${a[0]}</div><p style="margin:6px 0 0;font-weight:700">${a[1]}</p></div>`).join('');
+
+const sasaran = [['29 Jan','40 muka baharu di Team Bonding Batch 2'],['April','Team Building 1 untuk semua AKARy'],['Ogos','300 AKARy di seluruh Kota Raja']];
+$('sasaran').innerHTML = sasaran.map(x => `<div style="grid-template-columns:6em 1fr"><span class="pil k" style="margin:0;text-align:center">${x[0]}</span><span>${x[1]}</span></div>`).join('');
+const siap = [
+  ['pelancaran','Malam pelancaran + Team Bonding Batch 1','18 Dis 2026. 48 AKARy dapat AKAR ID.'],
+  ['lampu-hijau','Back to School MPP Zon 11','23 Dis 2026. 30 murid dapat set sekolah baharu.'],
+  ['ngopi','Jum Ngopi','25 Dis 2026. 11 AKARy lepak di Bukit Naga.'],
+  ['wayang','Jom Wayang','27 Dis 2026. 10 orang tengok filem HAK sama-sama, idea daripada seorang AKARy.']
+];
+$('siap2').innerHTML = $('siap').innerHTML = siap.map(s => `<div class="kad foto"><img src="aset/kedai/${s[0]}.webp" alt=""><div class="t"><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join('');
+
+const tb = [
+  ['Sampai dan daftar masuk', 'Kami sambut di pintu. Tak kenal sesiapa pun tak apa.'],
+  ['Aktiviti team bonding', 'Permainan berkumpulan, gelak dan kenal geng baru.'],
+  ['Pasang app AKAR', 'Anda dapat AKAR ID sendiri malam tu juga.'],
+  ['Baju AKAR', 'Setiap peserta Batch 2 dijanjikan baju AKAR.']
+];
+$('tbLangkah').innerHTML = tb.map((c, i) => `<div><b class="n">${i + 1}</b><div><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join('');
+
+const soalan = [
+  ['Siapa boleh sertai?', 'Anak muda umur 16 tahun ke atas. Tinggal luar Kota Raja pun boleh, asalkan nak berkhidmat untuk Kota Raja.'],
+  ['Saya tak ada pengalaman. Boleh ke?', 'Boleh. Ramai AKARy mula dari kosong. Anda belajar masa buat program sama-sama.'],
+  ['Sibuk. Takut kena komit lama?', 'Tak perlu. Anda pilih sendiri program mana nak ikut, bila anda free.'],
+  ['Segan datang sorang?', 'Ramai datang sorang. Kalau nak, bawa seorang kawan.'],
+  ['Program datang dari mana?', 'Daripada AKARy sendiri. Sesiapa boleh cadang program dalam app AKAR.']
+];
+$('soalan').innerHTML = soalan.map(s => `<details><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
+
+const hal = ['utama','tentang','program','jadual','prestasi','main','team-bonding'];
+function tunjuk() {
+  const h = location.hash.slice(1);
+  const sasar = !hal.includes(h) && h ? document.getElementById(h) : null;
+  const id = hal.includes(h) ? h : 'utama';
+  hal.forEach(x => $('h-' + x).classList.toggle('tunjuk', x === id));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
+  const akt = document.querySelector('#nav a.aktif'); if (akt) akt.scrollIntoView({inline:'center', block:'nearest'});
+  if (sasar) sasar.scrollIntoView(); else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', tunjuk);
+tunjuk();
+}
+</script>
 <script>
 var EXEC = 'https://script.google.com/macros/s/AKfycbwm3HXpQjrJ8VK1fBL9fE4PEpmc2Q67js8-wlrgOAofyZ0sYOIa7hdUnzoZdioe6MWg/exec';
 var q = new URLSearchParams(location.search);
@@ -86,7 +531,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 window.addEventListener('appinstalled', function () { show('btnPasang', false); show('cAndroid', false); show('cDah', true); });
 
 function bukaApp() {
-  show('pasang', false); show('muat', true);
+  show('pasang', false); show('kedai', false); show('muat', true); window.scrollTo(0, 0);
   var p = new URLSearchParams(location.search); p.delete('app'); p.delete('pasang'); p.set('mode', 'html');
   fetch(EXEC + '?' + p.toString(), { credentials: 'omit' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
@@ -107,13 +552,20 @@ $('btnPasang').onclick = function () {
 };
 $('btnTerus').onclick = bukaApp;
 
-if (standalone || q.get('app') === '1') {
-  bukaApp();               // dibuka dari ikon di skrin utama: terus masuk app
-} else {
-  show('muat', false); show('pasang', true);
+function tunjukPasang() {
+  show('kedai', false); show('muat', false); show('pasang', true); window.scrollTo(0, 0);
   if (inapp) show('cInapp', true);
   else if (ios) show('cIos', true);
-  else show('cAndroid', true);  // diganti dengan butang Pasang bila Chrome benarkan
+  else if (!promptEv) show('cAndroid', true);
+}
+if (standalone || q.get('app') === '1') {
+  bukaApp();               // dibuka dari ikon di skrin utama: terus masuk app
+} else if (q.get('pasang') === '1') {
+  tunjukPasang();          // halaman pasang app
+} else if (Array.from(q.keys()).some(function (k) { return !/^(utm_|fbclid|gclid)/.test(k); })) {
+  bukaApp();               // pautan ahli (projek, sijil, check-in, ajak dll.): terus ke app
+} else {
+  show('muat', false); show('kedai', true);   // pelawat biasa: kedai utama AKAR (1 Jan 2027)
 }
 </script>
 </body>
